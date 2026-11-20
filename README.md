@@ -29,7 +29,7 @@ Every chapter has interactive plots, calculators or simulators. Students can cha
 
 ## Using it offline
 
-Download or clone the repository and open `index.html` in any modern browser. Everything works offline. The only exception is the JetBrains Mono font, which loads from Google Fonts; without an internet connection the page uses a system monospace font instead.
+Download or clone the repository and open `index.html` in any modern browser. Everything works offline. The text is set in Calibri. Computers without Calibri load Carlito, a free look-alike, from Google Fonts; without an internet connection they fall back to a system font.
 
 ## Publishing
 
