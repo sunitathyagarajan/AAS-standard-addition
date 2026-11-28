@@ -16,6 +16,8 @@ The module is a single static web page, so it needs no installation or build ste
 6. **Line width:** natural, Doppler and pressure broadening, and why the lamp's line width matters.
 7. **Standard addition:** a simulator and two solved examples from the literature (chromium and manganese).
 8. **Quiz:** ten questions to check understanding.
+9. **Glossary:** definitions of the key terms. The first use of each term on every page links to its definition, and each definition links back to where the term is used.
+10. **References:** the full list of sources. Numbered citations such as [3] appear throughout the chapters, including on each application example, and link to this list.
 
 Every chapter has interactive plots, calculators or simulators. Students can change values and see the results update.
 
@@ -37,4 +39,4 @@ GitHub Pages serves this repository from the `main` branch, root folder (**Setti
 
 ## Sources
 
-The two solved standard-addition examples are adapted from problems in D. Harvey, [*Analytical Chemistry 2.1*, Chapter 10 Problems](https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_(Harvey)/10%3A_Spectroscopic_Methods/10.09%3A_Problems) (LibreTexts). The full reference list is at the end of the module.
+The two solved standard-addition examples are adapted from problems in D. Harvey, [*Analytical Chemistry 2.1*, Chapter 10 Problems](https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_(Harvey)/10%3A_Spectroscopic_Methods/10.09%3A_Problems) (LibreTexts). The full reference list is on the module's References page. Citations are numbered automatically in order of first use. To add a source, add an entry to the list in `index.html` and cite it in the text with `<span class="cite" data-r="key"></span>`.

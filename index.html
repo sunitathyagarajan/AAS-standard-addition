@@ -57,6 +57,10 @@ nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self
 .toc a.on::before{color:var(--accent)}
 .toc a.intro{counter-increment:none}
 .toc a.intro::before{content:"◦"}
+.toc a.extra{counter-increment:none}
+.toc a.extra::before{content:"◦"}
+.toc li.sep{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+@media (max-width:920px){.toc li.sep{margin-top:0;padding-top:0;border-top:0}}
 .progress{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3)}
 .progress .bar{height:6px;border-radius:3px;background:var(--surface-2);margin-top:8px;overflow:hidden}
 .progress .bar span{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
@@ -263,6 +267,20 @@ html.paged main > section{border-top:0;padding-top:0}
 .pager small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
 .pager b{font-family:var(--f-display);font-size:17.5px;font-weight:600}
 @media (max-width:560px){.pager{grid-template-columns:minmax(0,1fr)}.pager .next{grid-column:auto;grid-row:1}}
+
+/* citations, glossary links and the back-matter pages */
+.cite{font-size:.78em;white-space:nowrap;margin-left:2px;color:var(--ink-3)}
+.cite a{color:var(--cyan);text-decoration:none}
+.cite a:hover{text-decoration:underline}
+a.gl{color:inherit;text-decoration:underline dotted var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a.gl:hover{color:var(--accent)}
+.gloss{margin:20px 0 0}
+.gloss > div{padding:12px 14px;border-bottom:1px solid var(--rule);scroll-margin-top:80px}
+.gloss dt{font-family:var(--f-display);font-size:17.5px;font-weight:700}
+.gloss dd{margin:2px 0 0;color:var(--ink-2)}
+.gloss .used{display:block;margin-top:4px;font-size:13.5px;color:var(--ink-3)}
+.refs li{padding:4px 8px;border-radius:6px;scroll-margin-top:80px}
+.gloss > div:target,.refs li:target,a.gl:target{background:var(--accent-soft);border-radius:6px}
 .swipe{display:none}
 
 /* phones */
@@ -325,6 +343,8 @@ html.paged main > section{border-top:0;padding-top:0}
     <li><a href="#linewidth">Line width</a></li>
     <li><a href="#stdadd">Standard addition</a></li>
     <li><a href="#quiz">Check yourself</a></li>
+    <li class="sep"><a href="#glossary" class="extra">Glossary</a></li>
+    <li><a href="#references" class="extra">References</a></li>
   </ol>
   <div class="progress" id="progress">Questions answered correctly: <b id="pg-n">0</b> of <b id="pg-t">0</b><div class="bar"><span id="pg-bar"></span></div></div>
 </nav>
@@ -334,7 +354,7 @@ html.paged main > section{border-top:0;padding-top:0}
 <section class="hero" id="top">
   <div class="eyebrow">Analytical chemistry · Interactive module</div>
   <h1>Atomic Absorption Spectroscopy</h1>
-  <p class="lede">Every element absorbs light at a few sharp, characteristic wavelengths. Atomic absorption spectroscopy (AAS) turns a sample into a cloud of free atoms and measures how much of that light disappears. Start by picking an element below. Each dark line on the spectrum is a resonance line used in AAS.</p>
+  <p class="lede">Every element absorbs light at a few sharp, characteristic wavelengths. Atomic absorption spectroscopy (AAS) turns a sample into a cloud of free atoms and measures how much of that light disappears. Start by picking an element below. Each dark line on the spectrum is a resonance line used in AAS.<span class="cite" data-r="nist"></span></p>
   <div class="strip-wrap">
     <svg class="strip" id="strip" viewBox="0 0 1000 118" role="img" aria-label="Spectrum from 190 to 860 nm with element resonance lines"></svg>
     <div class="chips" id="chips" role="group" aria-label="Choose an element"></div>
@@ -346,12 +366,12 @@ html.paged main > section{border-top:0;padding-top:0}
 <section id="basics">
   <div class="eyebrow">Chapter 1</div>
   <h2>Basic concepts</h2>
-  <p>AAS measures the absorption of light by <em class="term">free, ground-state atoms in the gas phase</em>. Alan Walsh proposed the method in 1955, and it is still one of the most widely used techniques for determining metals.</p>
+  <p>AAS measures the absorption of light by <em class="term">free, ground-state atoms in the gas phase</em>. Alan Walsh proposed the method in 1955<span class="cite" data-r="walsh"></span>, and it is still one of the most widely used techniques for determining metals.<span class="cite" data-r="welz1999"></span></p>
   <ul>
-    <li><strong>Resonance lines.</strong> An atom absorbs a photon only when its energy matches a jump from the ground state to an excited electronic state (<i>E</i> = <i>hc</i>/λ). Free atoms have no vibrational or rotational levels, so their absorption lines are extremely narrow, about 0.002–0.005 nm.</li>
-    <li><strong>Line source.</strong> A hollow cathode lamp (HCL) made of the analyte element emits exactly those wavelengths, so each element needs its own lamp.</li>
-    <li><strong>Atomizer.</strong> A flame, graphite furnace, hydride generator or cold-vapour cell converts the sample into free atoms in the light path.</li>
-    <li><strong>Measurement.</strong> The detector compares the incident power <i>P</i><sub>0</sub> with the transmitted power <i>P</i>. Absorbance follows the Beer–Lambert law: <span class="mono">A = log(P₀/P) = εbc</span>, so in the linear range <span class="mono">A = K·c</span>.</li>
+    <li><strong>Resonance lines.</strong> An atom absorbs a photon only when its energy matches a jump from the ground state to an excited electronic state (<i>E</i> = <i>hc</i>/λ). Free atoms have no vibrational or rotational levels, so their absorption lines are extremely narrow, about 0.002–0.005 nm.<span class="cite" data-r="skoog"></span></li>
+    <li><strong>Line source.</strong> A hollow cathode lamp (HCL) made of the analyte element emits exactly those wavelengths, so each element needs its own lamp.<span class="cite" data-r="welz1999"></span></li>
+    <li><strong>Atomizer.</strong> A flame, graphite furnace, hydride generator or cold-vapour cell converts the sample into free atoms in the light path.<span class="cite" data-r="welz1999"></span></li>
+    <li><strong>Measurement.</strong> The detector compares the incident power <i>P</i><sub>0</sub> with the transmitted power <i>P</i>. Absorbance follows the Beer–Lambert law: <span class="mono">A = log(P₀/P) = εbc</span>, so in the linear range <span class="mono">A = K·c</span>.<span class="cite" data-r="skoog"></span></li>
   </ul>
 
   <div class="fig">
@@ -371,7 +391,7 @@ html.paged main > section{border-top:0;padding-top:0}
   </div>
 
   <h3>Beer–Lambert law explorer</h3>
-  <p>Absorbance is proportional to concentration only over a limited range. Unabsorbed stray light reaching the detector makes calibration curves bend toward the concentration axis at high absorbance. Instruments often quote the <em class="term">characteristic concentration</em>, the concentration that gives 1% absorption (A = 0.0044).</p>
+  <p>Absorbance is proportional to concentration only over a limited range. Unabsorbed stray light reaching the detector makes calibration curves bend toward the concentration axis at high absorbance. Instruments often quote the <em class="term">characteristic concentration</em>, the concentration that gives 1% absorption (A = 0.0044).<span class="cite" data-r="skoog welz1999"></span></p>
   <div class="fig">
     <div class="controls">
       <div class="ctl"><label for="bl-c">Concentration <output id="bl-c-o"></output></label><input type="range" id="bl-c" min="0" max="10" step="0.1" value="3"></div>
@@ -396,7 +416,7 @@ html.paged main > section{border-top:0;padding-top:0}
 <section id="applications">
   <div class="eyebrow">Chapter 2</div>
   <h2>Applications in materials chemistry and medicine</h2>
-  <p>AAS is chosen when you need the <strong>total amount of one element</strong> in a complex sample at low cost and with high selectivity. The atomizer sets the working range: flame AAS for mg/L levels, graphite furnace for µg/L, and hydride or cold-vapour generation for volatile elements such as As, Se and Hg.</p>
+  <p>AAS is chosen when you need the <strong>total amount of one element</strong> in a complex sample at low cost and with high selectivity. The atomizer sets the working range: flame AAS for mg/L levels, graphite furnace for µg/L, and hydride or cold-vapour generation for volatile elements such as As, Se and Hg.<span class="cite" data-r="welz1999"></span></p>
   <div class="fig">
     <div class="controls"><div class="seg" id="appSeg"><button type="button" aria-pressed="true" data-v="mat">Materials chemistry</button><button type="button" aria-pressed="false" data-v="med">Medicine &amp; clinical</button></div></div>
     <div class="apps" id="apps"></div>
@@ -412,7 +432,10 @@ html.paged main > section{border-top:0;padding-top:0}
 <section id="compare">
   <div class="eyebrow">Chapter 3</div>
   <h2>AAS vs. UV-VIS vs. Emission spectroscopy</h2>
-  <p>All three techniques measure light, but they see different species. <strong>UV-Vis</strong> detects molecules and complex ions in solution, so its signal depends on chemical form. <strong>AAS</strong> detects free ground-state atoms after the atomizer has destroyed every chemical bond, so it reports the total element. <strong>Emission</strong> (flame photometry, ICP-OES) detects light given off by thermally excited atoms and ions.</p>
+  <p>All three techniques measure light, but they see different species.<span class="cite" data-r="skoog"></span></p>
+  <p><strong>UV-Vis</strong> detects molecules and complex ions in solution, so its signal depends on chemical form.<br>
+  <strong>AAS</strong> detects free ground-state atoms after the atomizer has destroyed every chemical bond, so it reports the total element.<br>
+  <strong>Emission</strong> (flame photometry, ICP-OES) detects light given off by thermally excited atoms and ions.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th></th><th>UV-Vis (molecular absorption)</th><th>AAS (atomic absorption)</th><th>Atomic emission (flame, ICP-OES)</th></tr></thead>
     <tbody>
@@ -439,8 +462,8 @@ html.paged main > section{border-top:0;padding-top:0}
   <h3>Why AAS cannot see H, C, N, O, P, S or the halogens</h3>
   <p>The nonmetals that make up organic and biological matter are essentially invisible to conventional AAS. There are four reasons.</p>
   <ul>
-    <li><strong>Their resonance lines are in the vacuum ultraviolet.</strong> Nonmetal atoms hold their electrons tightly, so the jump from the ground state takes 7–10 eV. By <i>E</i> = <i>hc</i>/λ that puts their absorption lines below 190 nm (see the table below). The spectrum strip in the introduction stops at 190 nm for this reason. Metals such as Na (589 nm, 2.1 eV) or Cu (324.8 nm, 3.8 eV) absorb at much longer wavelengths.</li>
-    <li><strong>Air, the flame and the optics absorb that light first.</strong> Below about 190 nm, O₂ in the air of the light path absorbs strongly, and so do the H₂O and CO₂ in a flame. Quartz windows and lenses stop transmitting at about 160 nm. Measuring there needs an evacuated or argon-purged instrument, which a standard AAS does not have.</li>
+    <li><strong>Their resonance lines are in the vacuum ultraviolet.</strong> Nonmetal atoms hold their electrons tightly, so the jump from the ground state takes 7–10 eV. By <i>E</i> = <i>hc</i>/λ that puts their absorption lines below 190 nm (see the table below). The spectrum strip in the introduction stops at 190 nm for this reason. Metals such as Na (589 nm, 2.1 eV) or Cu (324.8 nm, 3.8 eV) absorb at much longer wavelengths.<span class="cite" data-r="nist"></span></li>
+    <li><strong>Air, the flame and the optics absorb that light first.</strong> Below about 190 nm, O₂ in the air of the light path absorbs strongly, and so do the H₂O and CO₂ in a flame. Quartz windows and lenses stop transmitting at about 160 nm. Measuring there needs an evacuated or argon-purged instrument, which a standard AAS does not have.<span class="cite" data-r="welz1999"></span></li>
     <li><strong>The flame is made of these elements.</strong> Acetylene and air are C, H, N and O. Even with vacuum optics, a flame would give an enormous, fluctuating blank for exactly the elements you wanted to measure.</li>
     <li><strong>There is no practical line source.</strong> A hollow cathode lamp needs a solid cathode of the element. Gases such as N, O, H and Cl cannot be made into a cathode, and P and S are too volatile to make good ones.</li>
   </ul>
@@ -457,7 +480,7 @@ html.paged main > section{border-top:0;padding-top:0}
       <tr><td><i>For comparison:</i> Cu</td><td class="num">324.8</td><td class="num">3.8</td><td>A typical AAS metal, well inside the 190–860 nm working range</td></tr>
     </tbody>
   </table></div>
-  <p>There are partial workarounds. Phosphorus can be measured, weakly, on its 213.6 nm line in a graphite furnace. Modern high-resolution continuum-source instruments measure S, P and the halogens as diatomic molecules formed in the furnace, for example CS at 258 nm, PO at 246 nm and CaF at 606 nm. Older indirect methods precipitate the nonmetal with a metal and measure the metal instead, such as sulfate with barium or chloride with silver. None of these is routine flame AAS.</p>
+  <p>There are partial workarounds. Phosphorus can be measured, weakly, on its 213.6 nm line in a graphite furnace. Modern high-resolution continuum-source instruments measure S, P and the halogens as diatomic molecules formed in the furnace, for example CS at 258 nm, PO at 246 nm and CaF at 606 nm.<span class="cite" data-r="welz2005 welz2009"></span> Older indirect methods precipitate the nonmetal with a metal and measure the metal instead, such as sulfate with barium or chloride with silver. None of these is routine flame AAS.</p>
 
   <h3>Why AAS is not used to study organic molecules and proteins</h3>
   <p>The atomizer is the problem. A flame or furnace breaks every chemical bond, so a protein enters as a folded chain of thousands of atoms and leaves as a cloud of separate C, H, N, O and S atoms. AAS cannot see those atoms, and even an instrument that could would report only how much carbon or nitrogen was present. Everything chemists usually want to know about a biomolecule is lost: its identity, molecular mass, sequence, functional groups and three-dimensional shape.</p>
@@ -465,14 +488,14 @@ html.paged main > section{border-top:0;padding-top:0}
   <div class="tbl-wrap"><table>
     <thead><tr><th>What you want to know</th><th>Preferred technique</th><th>Why it works</th></tr></thead>
     <tbody>
-      <tr><td><b>Protein concentration in solution</b></td><td>UV-Vis at 280 nm, or a colorimetric assay (Bradford, BCA)</td><td>Tryptophan and tyrosine side chains absorb at 280 nm; the dyes form colored complexes with the protein</td></tr>
-      <tr><td><b>Molecular mass, sequence, modifications</b></td><td>Mass spectrometry with ESI or MALDI ionization</td><td>These soft ionization methods put intact proteins and peptides into the gas phase without breaking them apart</td></tr>
+      <tr><td><b>Protein concentration in solution</b></td><td>UV-Vis at 280 nm, or a colorimetric assay (Bradford<span class="cite" data-r="bradford"></span>, BCA<span class="cite" data-r="bca"></span>)</td><td>Tryptophan and tyrosine side chains absorb at 280 nm; the dyes form colored complexes with the protein</td></tr>
+      <tr><td><b>Molecular mass, sequence, modifications</b></td><td>Mass spectrometry with ESI<span class="cite" data-r="fenn"></span> or MALDI<span class="cite" data-r="karas"></span> ionization</td><td>These soft ionization methods put intact proteins and peptides into the gas phase without breaking them apart</td></tr>
       <tr><td><b>Three-dimensional structure</b></td><td>X-ray crystallography, NMR spectroscopy, cryo-electron microscopy</td><td>They locate individual atoms or map the shape of the whole molecule</td></tr>
-      <tr><td><b>Functional groups and secondary structure</b></td><td>Infrared spectroscopy, circular dichroism</td><td>The amide I band near 1650 cm⁻¹ and the CD spectrum change with α-helix and β-sheet content</td></tr>
+      <tr><td><b>Functional groups and secondary structure</b></td><td>Infrared spectroscopy<span class="cite" data-r="barth"></span>, circular dichroism<span class="cite" data-r="kelly"></span></td><td>The amide I band near 1650 cm⁻¹ and the CD spectrum change with α-helix and β-sheet content</td></tr>
       <tr><td><b>Purity and separation</b></td><td>HPLC, gel electrophoresis</td><td>Molecules are separated by size, charge or polarity</td></tr>
       <tr><td><b>%C, %H, %N, %S of a pure compound</b></td><td>Combustion (CHNS) elemental analysis</td><td>The sample is burned in O₂ and the CO₂, H₂O, N₂ and SO₂ produced are measured</td></tr>
       <tr><td><b>Trace S, P or halogens in water or digests</b></td><td>ICP-OES, ICP-MS, ion chromatography</td><td>A plasma with purged optics reaches the vacuum-UV lines, ICP-MS counts ions by mass, and IC measures Cl⁻, SO₄²⁻ and PO₄³⁻ directly</td></tr>
-      <tr><td><b>Which protein carries a metal</b></td><td>HPLC or size-exclusion chromatography coupled to ICP-MS</td><td>The proteins are separated first, then the metal is measured in each fraction</td></tr>
+      <tr><td><b>Which protein carries a metal</b></td><td>HPLC or size-exclusion chromatography coupled to ICP-MS<span class="cite" data-r="lobinski"></span></td><td>The proteins are separated first, then the metal is measured in each fraction</td></tr>
     </tbody>
   </table></div>
   <p class="callout"><strong>In short:</strong> AAS answers “how much of this metal is in the sample?” For nonmetals, use combustion analysis, ICP or ion chromatography. For molecules, use techniques that keep the molecule intact, such as UV-Vis, IR, NMR, mass spectrometry and chromatography.</p>
@@ -486,9 +509,9 @@ html.paged main > section{border-top:0;padding-top:0}
 <section id="temperature">
   <div class="eyebrow">Chapter 4</div>
   <h2>Effect of temperature</h2>
-  <p>In a flame at thermal equilibrium, the ratio of excited-state atoms <i>N</i>* to ground-state atoms <i>N</i><sub>0</sub> follows the Boltzmann distribution:</p>
+  <p>In a flame at thermal equilibrium, the ratio of excited-state atoms <i>N</i>* to ground-state atoms <i>N</i><sub>0</sub> follows the Boltzmann distribution<span class="cite" data-r="skoog"></span>:</p>
   <div class="eq"><i>N</i>*/<i>N</i><sub>0</sub> = (<i>g</i>*/<i>g</i><sub>0</sub>) · exp(−Δ<i>E</i>/<i>kT</i>)<span class="c">g = statistical weights, ΔE = hc/λ, k = 8.617×10⁻⁵ eV K⁻¹</span></div>
-  <p>Even at 3000 K, fewer than 1 atom in 1000 is excited for most elements. AAS measures <i>N</i><sub>0</sub>, which is essentially all the atoms, so a small temperature drift barely changes the absorbance. Emission measures <i>N</i>*, which changes exponentially with temperature. That makes emission much more sensitive to flame temperature.</p>
+  <p>Even at 3000 K, fewer than 1 atom in 1000 is excited for most elements. AAS measures <i>N</i><sub>0</sub>, which is essentially all the atoms, so a small temperature drift barely changes the absorbance. Emission measures <i>N</i>*, which changes exponentially with temperature. That makes emission much more sensitive to flame temperature.<span class="cite" data-r="skoog welz1999"></span></p>
   <div class="fig">
     <p class="fig-title">Boltzmann calculator</p>
     <div class="controls">
@@ -501,7 +524,7 @@ html.paged main > section{border-top:0;padding-top:0}
   </div>
 
   <h3>Indirect effects of temperature on AAS</h3>
-  <p>Temperature still matters a great deal in AAS, through the processes that create and remove free atoms:</p>
+  <p>Temperature still matters a great deal in AAS, through the processes that create and remove free atoms<span class="cite" data-r="welz1999"></span>:</p>
   <ul>
     <li><strong>Atomization efficiency.</strong> Hotter flames dissociate more refractory compounds. Al, Si, Ti and V form stable oxides and need the hotter nitrous oxide–acetylene flame (about 2900–3100 K) instead of air–acetylene (about 2400–2700 K).</li>
     <li><strong>Ionization.</strong> At higher temperature, elements with low ionization energy (Na, K, Cs, Ba) lose electrons, M → M⁺ + e⁻, which lowers <i>N</i><sub>0</sub> and the absorbance.</li>
@@ -511,7 +534,7 @@ html.paged main > section{border-top:0;padding-top:0}
   </ul>
 
   <h3>Graphite furnace: the temperature program</h3>
-  <p>In graphite-furnace AAS (GFAAS) you control temperature directly. The program dries the sample, burns off the matrix during <em class="term">pyrolysis</em>, then flashes the tube to atomize the analyte. Pyrolysis must be hot enough to remove the matrix but cool enough to keep the analyte. A <em class="term">matrix modifier</em> such as Pd + Mg(NO₃)₂ stabilizes volatile analytes such as Pb and Cd so you can pyrolyse hotter.</p>
+  <p>In graphite-furnace AAS (GFAAS) you control temperature directly. The program dries the sample, burns off the matrix during <em class="term">pyrolysis</em>, then flashes the tube to atomize the analyte. Pyrolysis must be hot enough to remove the matrix but cool enough to keep the analyte. A <em class="term">matrix modifier</em> such as Pd + Mg(NO₃)₂ stabilizes volatile analytes such as Pb and Cd so you can pyrolyse hotter.<span class="cite" data-r="schlemmer welz1999"></span></p>
   <div class="fig">
     <p class="fig-sub">Illustrative model: Pb in a salty (NaCl) matrix. Move the pyrolysis temperature and watch the analyte peak, the matrix background peak, and the pyrolysis curve.</p>
     <div class="controls">
@@ -528,12 +551,12 @@ html.paged main > section{border-top:0;padding-top:0}
 <section id="interference">
   <div class="eyebrow">Chapter 5</div>
   <h2>Types of interference</h2>
-  <p>An interference is anything in the sample, other than the analyte, that changes the signal. It helps to sort them by their effect on the calibration line. <strong>Additive</strong> interferences add a constant signal and shift the line up. <strong>Multiplicative</strong> interferences change the slope.</p>
+  <p>An interference is anything in the sample, other than the analyte, that changes the signal. It helps to sort them by their effect on the calibration line. <strong>Additive</strong> interferences add a constant signal and shift the line up. <strong>Multiplicative</strong> interferences change the slope.<span class="cite" data-r="welz1999 harvey"></span></p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>Type</th><th>Cause</th><th>Example</th><th>Effect</th><th>Remedy</th></tr></thead>
     <tbody>
       <tr><td><b>Spectral: line overlap</b></td><td>Another element absorbs within the source line width</td><td>V 308.211 nm on the Al 308.215 nm line</td><td>Additive</td><td>Choose another analyte line</td></tr>
-      <tr><td><b>Spectral: background</b></td><td>Broad molecular absorption (e.g. CaOH, NaCl) or light scattering by particles</td><td>Salt-rich seawater or urine in a furnace; CaOH band near Ba 553.6 nm</td><td>Additive</td><td>Background correction (D₂ continuum, Zeeman, Smith–Hieftje); matrix modifier</td></tr>
+      <tr><td><b>Spectral: background</b></td><td>Broad molecular absorption (e.g. CaOH, NaCl) or light scattering by particles</td><td>Salt-rich seawater or urine in a furnace; CaOH band near Ba 553.6 nm</td><td>Additive</td><td>Background correction (D₂ continuum, Zeeman, Smith–Hieftje<span class="cite" data-r="smithhieftje"></span>); matrix modifier</td></tr>
       <tr><td><b>Chemical</b></td><td>Analyte forms a compound that is hard to atomize</td><td>Ca with PO₄³⁻ or Al forms refractory phosphates and aluminates</td><td>Multiplicative (signal lower)</td><td>Releasing agent (La³⁺, Sr²⁺), protective agent (EDTA), hotter N₂O–C₂H₂ flame</td></tr>
       <tr><td><b>Ionization</b></td><td>Easily ionized atoms lose electrons in hot flames</td><td>K, Na, Cs, Ba in N₂O–C₂H₂</td><td>Non-linear; sample and standards differ</td><td>Ionization suppressant: excess K⁺ or Cs⁺ in all solutions</td></tr>
       <tr><td><b>Physical (matrix)</b></td><td>Viscosity, surface tension, density or volatility differ from standards</td><td>Serum, concentrated acids, high-salt digests</td><td>Multiplicative</td><td>Matrix-matched standards, dilution, <strong>standard addition</strong></td></tr>
@@ -559,7 +582,7 @@ html.paged main > section{border-top:0;padding-top:0}
   </div>
 
   <h3>How deuterium background correction works</h3>
-  <p>The instrument alternates between the hollow cathode lamp and a deuterium continuum lamp. The narrow HCL line is absorbed by both atoms and background. The D₂ light passes through a monochromator bandpass of about 0.2 nm, which is roughly 40 times wider than the atomic line. The atoms absorb only a sliver of it, so the D₂ beam measures essentially the background alone. Subtracting the two gives the atomic absorbance.</p>
+  <p>The instrument alternates between the hollow cathode lamp and a deuterium continuum lamp. The narrow HCL line is absorbed by both atoms and background. The D₂ light passes through a monochromator bandpass of about 0.2 nm, which is roughly 40 times wider than the atomic line. The atoms absorb only a sliver of it, so the D₂ beam measures essentially the background alone. Subtracting the two gives the atomic absorbance.<span class="cite" data-r="welz1999 skoog"></span></p>
   <div class="fig">
     <div class="controls">
       <div class="ctl"><label for="bg-a">Atomic absorbance <output id="bg-a-o"></output></label><input type="range" id="bg-a" min="0" max="1" step="0.01" value="0.25"></div>
@@ -574,7 +597,7 @@ html.paged main > section{border-top:0;padding-top:0}
 <section id="linewidth">
   <div class="eyebrow">Chapter 6</div>
   <h2>Line width and what controls it</h2>
-  <p>The <em class="term">line width</em> is the full width of the line profile at half its maximum height (FWHM, written Δλ<sub>½</sub>). An ideal transition would be infinitely sharp. Real atomic lines in an atomizer are about 0.002–0.005 nm (2–5 pm) wide because several processes spread the energy of the transition.</p>
+  <p>The <em class="term">line width</em> is the full width of the line profile at half its maximum height (FWHM, written Δλ<sub>½</sub>). An ideal transition would be infinitely sharp. Real atomic lines in an atomizer are about 0.002–0.005 nm (2–5 pm) wide because several processes spread the energy of the transition.<span class="cite" data-r="skoog welz1999"></span></p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>Mechanism</th><th>Origin</th><th>Profile</th><th>Depends on</th><th class="num">Typical size</th></tr></thead>
     <tbody>
@@ -586,7 +609,7 @@ html.paged main > section{border-top:0;padding-top:0}
     </tbody>
   </table></div>
   <div class="eq">Δλ<sub>D</sub> = (λ/<i>c</i>)·√(8<i>kT</i> ln2 / <i>m</i>)<span class="c">Doppler FWHM; m = mass of one atom</span></div>
-  <p>Gaussian and Lorentzian contributions combine by convolution into a <em class="term">Voigt profile</em>. Its centre looks Gaussian (Doppler) and its wings look Lorentzian (collisions).</p>
+  <p>Gaussian and Lorentzian contributions combine by convolution into a <em class="term">Voigt profile</em>. Its centre looks Gaussian (Doppler) and its wings look Lorentzian (collisions).<span class="cite" data-r="welz1999"></span></p>
 
   <div class="fig">
     <p class="fig-title">Line width calculator</p>
@@ -601,7 +624,7 @@ html.paged main > section{border-top:0;padding-top:0}
   </div>
 
   <h3>Why AAS needs a line source</h3>
-  <p>A typical monochromator passes a band about 0.2 nm (200 pm) wide. If you used a continuum source, the 5 pm absorption line would remove only a tiny slice of that band and the measured absorbance would be very small. A hollow cathode lamp runs at low pressure and low temperature, so its emission line (about 0.5–1 pm) is <em>narrower</em> than the absorption line. Nearly all of its light can then be absorbed. Walsh's insight was exactly this.</p>
+  <p>A typical monochromator passes a band about 0.2 nm (200 pm) wide. If you used a continuum source, the 5 pm absorption line would remove only a tiny slice of that band and the measured absorbance would be very small. A hollow cathode lamp runs at low pressure and low temperature, so its emission line (about 0.5–1 pm) is <em>narrower</em> than the absorption line. Nearly all of its light can then be absorbed. Walsh's insight was exactly this.<span class="cite" data-r="walsh"></span> Modern high-resolution continuum-source instruments avoid the problem in a different way, with a very high-resolution spectrometer.<span class="cite" data-r="welz2005"></span></p>
   <div class="fig">
     <div class="controls">
       <div class="ctl"><label for="src-w">Source line width <output id="src-w-o"></output></label><input type="range" id="src-w" min="0" max="100" step="1" value="12"></div>
@@ -616,11 +639,11 @@ html.paged main > section{border-top:0;padding-top:0}
 <section id="stdadd">
   <div class="eyebrow">Chapter 7</div>
   <h2>The standard addition method</h2>
-  <p>When the sample matrix changes the slope of the response (a multiplicative interference), standards made in pure water give the wrong answer. In standard addition, known amounts of analyte are added to portions of the sample itself, so every measurement shares the same matrix. The response is extrapolated back to zero signal.</p>
+  <p>When the sample matrix changes the slope of the response (a multiplicative interference), standards made in pure water give the wrong answer. In standard addition, known amounts of analyte are added to portions of the sample itself, so every measurement shares the same matrix. The response is extrapolated back to zero signal.<span class="cite" data-r="harris bader"></span></p>
   <div class="eq"><i>A</i> = <i>k</i> · (<i>C<sub>x</sub>V<sub>x</sub></i> + <i>C<sub>s</sub>V<sub>s</sub></i>) / <i>V<sub>t</sub></i><span class="c">C<sub>x</sub>, V<sub>x</sub>: sample; C<sub>s</sub>, V<sub>s</sub>: standard added; V<sub>t</sub>: final (constant) volume</span></div>
-  <p>Plot <i>A</i> against the concentration of added standard in the final solution. The line has slope <i>m</i> = <i>k</i> and intercept <i>b</i> = <i>k</i>·<i>C<sub>x</sub>V<sub>x</sub></i>/<i>V<sub>t</sub></i>. Extrapolate to <i>A</i> = 0. The magnitude of the x-intercept, <i>b/m</i>, is the analyte concentration in the measured solution. Correct it for dilution to get <i>C<sub>x</sub></i>.</p>
+  <p>Plot <i>A</i> against the concentration of added standard in the final solution. The line has slope <i>m</i> = <i>k</i> and intercept <i>b</i> = <i>k</i>·<i>C<sub>x</sub>V<sub>x</sub></i>/<i>V<sub>t</sub></i>. Extrapolate to <i>A</i> = 0. The magnitude of the x-intercept, <i>b/m</i>, is the analyte concentration in the measured solution. Correct it for dilution to get <i>C<sub>x</sub></i>.<span class="cite" data-r="harvey harris"></span></p>
   <div class="eq">|x-intercept| = <i>b</i>/<i>m</i> ;  <i>s<sub>x</sub></i> = (<i>s<sub>y</sub></i>/|<i>m</i>|) · √( 1/<i>n</i> + <i>ȳ</i>² / (<i>m</i>² Σ(<i>x<sub>i</sub></i> − <i>x̄</i>)²) )<span class="c">uncertainty of an extrapolated x-intercept</span></div>
-  <div class="callout"><b>Requirements.</b> The response must be linear over the whole addition range. The signal must be blank-corrected. Additive interferences must be removed first, for example by background correction. Standard addition corrects slope errors, not offsets.</div>
+  <div class="callout"><b>Requirements.</b> The response must be linear over the whole addition range. The signal must be blank-corrected. Additive interferences must be removed first, for example by background correction. Standard addition corrects slope errors, not offsets.<span class="cite" data-r="harvey"></span></div>
 
   <div class="fig">
     <p class="fig-title">Simulator: external calibration versus standard addition</p>
@@ -639,7 +662,7 @@ html.paged main > section{border-top:0;padding-top:0}
   <div class="ex" id="ex1">
     <div class="eyebrow">Solved example 1 · Materials and industrial chemistry</div>
     <h3 style="margin-top:0">Chromium in a concentrated CaCl₂/NaCl caustic suspension (flame AAS)</h3>
-    <p class="src">Data: Bonert, K.; Pohl, B. “The Determination of Cd, Cr, Cu, Ni, and Pb in Concentrated CaCl₂/NaCl Solutions by AAS,” <i>AA Instruments at Work</i> (Varian), No. 98, November 1990. As reproduced in Harvey, <i>Analytical Chemistry 2.1</i>, Chapter 10, Problem 35b.</p>
+    <p class="src">Data: Bonert, K.; Pohl, B. “The Determination of Cd, Cr, Cu, Ni, and Pb in Concentrated CaCl₂/NaCl Solutions by AAS,” <i>AA Instruments at Work</i> (Varian), No. 98, November 1990. As reproduced in Harvey, <i>Analytical Chemistry 2.1</i>, Chapter 10, Problem 35b.<span class="cite" data-r="bonert harvey"></span></p>
     <p>A 200.0 mL sample of an industrial caustic suspension is acidified with HNO₃ and treated with Na₂SO₃. Cr is precipitated with NH₃ together with other oxides, then redissolved in acid. The residue is taken up in 5 mL HCl and diluted to <b>50.00 mL</b>. The high salt content suppresses the response, so the solution is analysed by standard additions. The added Cr concentrations refer to the 50 mL measured solution. <b>Find the Cr concentration in the original suspension.</b> You can edit the absorbances to see how each value changes the answer.</p>
     <div class="ex-grid">
       <div>
@@ -655,7 +678,7 @@ html.paged main > section{border-top:0;padding-top:0}
   <div class="ex" id="ex2">
     <div class="eyebrow">Solved example 2 · Environmental trace analysis</div>
     <h3 style="margin-top:0">Manganese in seawater (graphite furnace AAS)</h3>
-    <p class="src">Data: Quigley, M. N.; Vernon, F. <i>J. Chem. Educ.</i> 1996, 73, 671–673. As reproduced in Harvey, <i>Analytical Chemistry 2.1</i>, Chapter 10, Problem 36.</p>
+    <p class="src">Data: Quigley, M. N.; Vernon, F. <i>J. Chem. Educ.</i> 1996, 73, 671–673. As reproduced in Harvey, <i>Analytical Chemistry 2.1</i>, Chapter 10, Problem 36.<span class="cite" data-r="quigley harvey"></span></p>
     <p>Trace metals in seawater are separated from the salt matrix by coprecipitation. 5.00 mL of 2000 ppm Fe³⁺ is added to <b>1.00 L</b> of seawater, the pH is raised to 9 with NH₄OH, and the Fe(OH)₃ precipitate is collected. It is dissolved in 2 mL concentrated HNO₃ and diluted to <b>50.00 mL</b>. For Mn, <b>1.00 mL</b> of this solution is diluted to <b>100.0 mL</b>. In the furnace, 2.5 µL of the diluted sample is injected together with 2.5 µL of a Mn²⁺ standard. <b>Find the Mn concentration (ppb) in the seawater.</b></p>
     <div class="ex-grid">
       <div>
@@ -682,16 +705,101 @@ html.paged main > section{border-top:0;padding-top:0}
   <div class="eq"><i>N</i>*/<i>N</i><sub>0</sub> = (<i>g</i>*/<i>g</i><sub>0</sub>)·e<sup>−Δ<i>E</i>/<i>kT</i></sup>  ·  Δλ<sub>D</sub> = (λ/<i>c</i>)√(8<i>kT</i>ln2/<i>m</i>)</div>
   <div class="eq"><i>C</i><sub>measured</sub> = <i>b</i>/<i>m</i>  ·  <i>C<sub>x</sub></i> = (<i>b</i>/<i>m</i>)·(<i>V<sub>t</sub></i>/<i>V<sub>x</sub></i>)</div>
 
-  <h3>References and further reading</h3>
-  <ol class="refs text">
-    <li>Walsh, A. The application of atomic absorption spectra to chemical analysis. <i>Spectrochim. Acta</i> 1955, 7, 108–117.</li>
-    <li>Skoog, D. A.; Holler, F. J.; Crouch, S. R. <i>Principles of Instrumental Analysis</i>, 7th ed.; Cengage, 2018. Chapters 8–10.</li>
-    <li>Welz, B.; Sperling, M. <i>Atomic Absorption Spectrometry</i>, 3rd ed.; Wiley-VCH, 1999.</li>
-    <li>Harvey, D. <i>Analytical Chemistry 2.1</i>, Chapter 10 Problems. <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_(Harvey)/10%3A_Spectroscopic_Methods/10.09%3A_Problems" target="_blank" rel="noopener">LibreTexts</a>.</li>
-    <li>Quigley, M. N.; Vernon, F. Determination of trace metal ion concentrations in seawater. <i>J. Chem. Educ.</i> 1996, 73, 671–673.</li>
-    <li>Bonert, K.; Pohl, B. <i>AA Instruments at Work</i>, No. 98; Varian, 1990.</li>
-  </ol>
   <footer>Interactive models in Chapters 4–7 that are labelled “illustrative” use simplified equations to show trends; the solved examples use published data.</footer>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary" data-label="Glossary">
+  <div class="eyebrow">Glossary</div>
+  <h2>Glossary of terms</h2>
+  <p>Terms defined here are linked from the chapters. In the text, a term with a dotted underline links to its entry: hover over it to see the definition, or click it to come here. Under each entry, “Used in” links back to the places where the term appears.</p>
+  <dl class="gloss">
+    <div id="g-absorbance" data-match="absorbance"><dt>Absorbance (<i>A</i>)</dt><dd><i>A</i> = log(<i>P</i><sub>0</sub>/<i>P</i>), the logarithm of the ratio of incident to transmitted light power. In the linear range it is proportional to concentration (see Beer–Lambert law).</dd></div>
+    <div id="g-additive" data-match="additive interference|additive"><dt>Additive interference</dt><dd>An interference that adds a constant signal, shifting the calibration line up without changing its slope. Background absorption is the usual example. It is removed by background correction, not by standard addition.</dd></div>
+    <div id="g-aas" data-match="atomic absorption spectroscopy|AAS"><dt>Atomic absorption spectroscopy (AAS)</dt><dd>Determination of an element from the light absorbed by its free, ground-state atoms at one of its resonance lines.</dd></div>
+    <div id="g-emission" data-match="atomic emission|flame photometry"><dt>Atomic emission spectroscopy</dt><dd>Determination of an element from the light given off by its thermally excited atoms or ions in a flame or plasma. Flame photometry and ICP-OES are examples.</dd></div>
+    <div id="g-atomizer" data-match="atomizer|atomization"><dt>Atomizer</dt><dd>The part of the instrument that converts the sample into free gas-phase atoms in the light path: a flame, graphite furnace, hydride generator or cold-vapour cell.</dd></div>
+    <div id="g-background" data-match="background correction"><dt>Background correction</dt><dd>Measuring and subtracting broad molecular absorption and light scattering, using a deuterium continuum lamp, the Zeeman effect, or the Smith–Hieftje method (pulsing the hollow cathode lamp at high current).</dd></div>
+    <div id="g-beer" data-match="Beer–Lambert law|Beer's law"><dt>Beer–Lambert law</dt><dd><i>A</i> = ε<i>bc</i>: absorbance is proportional to the path length <i>b</i> and the concentration <i>c</i> of the absorbing species. ε is the molar absorptivity.</dd></div>
+    <div id="g-boltzmann" data-match="Boltzmann distribution|Boltzmann"><dt>Boltzmann distribution</dt><dd><i>N</i>*/<i>N</i><sub>0</sub> = (<i>g</i>*/<i>g</i><sub>0</sub>)·exp(−Δ<i>E</i>/<i>kT</i>): the ratio of excited-state to ground-state atoms at thermal equilibrium at temperature <i>T</i>.</dd></div>
+    <div id="g-calibration" data-match="calibration curve|calibration line|external calibration"><dt>Calibration curve</dt><dd>A plot of signal against concentration for standards of known concentration. It converts a sample's signal into a concentration (external calibration).</dd></div>
+    <div id="g-charconc" data-match="characteristic concentration"><dt>Characteristic concentration</dt><dd>The analyte concentration that gives 1% absorption (<i>A</i> = 0.0044). A smaller value means a more sensitive method.</dd></div>
+    <div id="g-chemical" data-match="chemical interference"><dt>Chemical interference</dt><dd>A loss of signal because the analyte forms a compound that is hard to atomize, such as calcium phosphate. It is reduced with releasing agents, protective agents or a hotter flame.</dd></div>
+    <div id="g-chromophore" data-match="chromophore"><dt>Chromophore</dt><dd>The part of a molecule or complex ion that absorbs ultraviolet or visible light.</dd></div>
+    <div id="g-coldvapour" data-match="cold-vapour generation|cold-vapour|cold vapour"><dt>Cold-vapour generation</dt><dd>A technique for mercury. Hg²⁺ is reduced to elemental Hg, which is swept as a vapour into an absorption cell at room temperature.</dd></div>
+    <div id="g-continuum" data-match="continuum source|continuum lamp"><dt>Continuum source</dt><dd>A lamp that emits over a broad range of wavelengths, such as a deuterium or tungsten lamp.</dd></div>
+    <div id="g-deuterium" data-match="deuterium"><dt>Deuterium lamp</dt><dd>A continuum source of ultraviolet light. In AAS it is used for background correction.</dd></div>
+    <div id="g-doppler" data-match="Doppler broadening|Doppler"><dt>Doppler broadening</dt><dd>Widening of a spectral line because atoms move randomly toward and away from the detector. The width grows with √<i>T</i> and falls with √<i>m</i>, the atomic mass.</dd></div>
+    <div id="g-furnace" data-match="graphite-furnace AAS|graphite furnace|GFAAS"><dt>Graphite furnace (GFAAS)</dt><dd>An electrically heated graphite tube that dries, pyrolyses and atomizes a few microlitres of sample. Detection limits are about 100–1000 times lower than with a flame. Also called electrothermal AAS.</dd></div>
+    <div id="g-ground" data-match="ground state|ground-state"><dt>Ground state</dt><dd>The lowest-energy electronic state of an atom. Nearly all atoms in a flame are in the ground state.</dd></div>
+    <div id="g-hcl" data-match="hollow cathode lamp|HCL"><dt>Hollow cathode lamp (HCL)</dt><dd>The usual AAS light source: a low-pressure lamp whose cathode is made of the analyte element, so it emits that element's sharp lines.</dd></div>
+    <div id="g-hydride" data-match="hydride generation|hydride generator"><dt>Hydride generation</dt><dd>Conversion of As, Se, Sb, Bi, Sn and similar elements into volatile hydrides (for example AsH₃), which are carried into a heated cell and atomized.</dd></div>
+    <div id="g-icpms" data-match="ICP-MS"><dt>ICP-MS</dt><dd>Inductively coupled plasma mass spectrometry. Ions formed in an argon plasma are separated and counted by mass, giving very low detection limits and isotope information.</dd></div>
+    <div id="g-icpoes" data-match="ICP-OES"><dt>ICP-OES</dt><dd>Inductively coupled plasma optical emission spectroscopy. An argon plasma at about 6000–10 000 K excites atoms and ions, and many elements are measured at once from their emission lines.</dd></div>
+    <div id="g-interference" data-match="interference"><dt>Interference</dt><dd>Anything in the sample, other than the analyte, that changes the measured signal.</dd></div>
+    <div id="g-ionization" data-match="ionization interference|ionization"><dt>Ionization interference</dt><dd>Loss of signal when easily ionized atoms (Na, K, Cs, Ba) lose an electron in a hot flame, M → M⁺ + e⁻, which lowers the number of neutral ground-state atoms.</dd></div>
+    <div id="g-suppressant" data-match="ionization suppressant"><dt>Ionization suppressant</dt><dd>An easily ionized element such as K or Cs, added in excess to all solutions. It supplies electrons and pushes the analyte back toward neutral atoms.</dd></div>
+    <div id="g-fwhm" data-match="line width|FWHM"><dt>Line width (FWHM)</dt><dd>The full width of a spectral line at half its maximum height.</dd></div>
+    <div id="g-linesource" data-match="line source"><dt>Line source</dt><dd>A lamp that emits narrow lines of one element only. The hollow cathode lamp is the usual line source in AAS.</dd></div>
+    <div id="g-ms" data-match="mass spectrometry"><dt>Mass spectrometry</dt><dd>A technique that ionizes molecules and separates the ions by their mass-to-charge ratio. With ESI or MALDI ionization it can measure intact proteins.</dd></div>
+    <div id="g-matrix" data-match="matrix"><dt>Matrix</dt><dd>Everything in the sample except the analyte.</dd></div>
+    <div id="g-modifier" data-match="matrix modifier"><dt>Matrix modifier</dt><dd>A reagent added in graphite-furnace AAS, such as Pd + Mg(NO₃)₂, that stabilizes the analyte or makes the matrix more volatile so the two can be separated during pyrolysis.</dd></div>
+    <div id="g-mono" data-match="monochromator"><dt>Monochromator</dt><dd>A grating device that passes a narrow band of wavelengths (about 0.2–1 nm in AAS) and blocks the rest.</dd></div>
+    <div id="g-multiplicative" data-match="multiplicative interference|multiplicative"><dt>Multiplicative interference</dt><dd>An interference that changes the slope of the calibration line, so the method is more or less sensitive in the sample than in the standards. It is corrected by standard addition.</dd></div>
+    <div id="g-natural" data-match="natural line width|natural broadening|natural width"><dt>Natural line width</dt><dd>The smallest possible line width, set by the finite lifetime of the excited state (uncertainty principle). It is about 10⁻⁵ nm.</dd></div>
+    <div id="g-pressure" data-match="pressure broadening|collisional broadening|collisional"><dt>Pressure (collisional) broadening</dt><dd>Widening of a line caused by collisions with other atoms or molecules, which shorten the effective lifetime of the excited state. It grows with pressure.</dd></div>
+    <div id="g-pyrolysis" data-match="pyrolysis"><dt>Pyrolysis</dt><dd>The furnace step that heats the sample, typically to a few hundred to about 1200 °C, to burn off or vaporize the matrix before the analyte is atomized.</dd></div>
+    <div id="g-refractory" data-match="refractory"><dt>Refractory</dt><dd>Describes very stable compounds, such as oxides of Al, Si and Ti or calcium phosphate, that are hard to break down into free atoms.</dd></div>
+    <div id="g-releasing" data-match="releasing agent"><dt>Releasing agent</dt><dd>A cation such as La³⁺ or Sr²⁺ that binds an interfering anion like phosphate in preference to the analyte, freeing the analyte to be atomized.</dd></div>
+    <div id="g-resonance" data-match="resonance line"><dt>Resonance line</dt><dd>An absorption or emission line that involves the ground state. These are the strongest lines and are the ones used in AAS.</dd></div>
+    <div id="g-sensitivity" data-match="sensitivity"><dt>Sensitivity</dt><dd>The slope of the calibration line: the change in signal per unit concentration (<i>K</i> in <i>A</i> = <i>K</i>·<i>c</i>).</dd></div>
+    <div id="g-speciation" data-match="speciation"><dt>Speciation</dt><dd>Determining the individual chemical forms of an element, such as Cr(III) and Cr(VI), rather than only its total amount.</dd></div>
+    <div id="g-spectral" data-match="spectral interference|spectral"><dt>Spectral interference</dt><dd>Absorption of the source light by something other than the analyte atoms: an overlapping atomic line, broad molecular absorption, or scattering by particles.</dd></div>
+    <div id="g-stdadd" data-match="standard addition|standard additions"><dt>Standard addition</dt><dd>A calibration method in which known amounts of analyte are added to portions of the sample itself, so standards and sample share the same matrix. The concentration is found by extrapolating the line to zero signal.</dd></div>
+    <div id="g-stray" data-match="stray light"><dt>Stray light</dt><dd>Light that reaches the detector without passing through the absorbing atoms, or at the wrong wavelength. It makes calibration curves bend at high absorbance.</dd></div>
+    <div id="g-vuv" data-match="vacuum ultraviolet|vacuum UV"><dt>Vacuum ultraviolet</dt><dd>Wavelengths below about 190 nm, where air absorbs strongly. The light path must be evacuated or purged with argon or nitrogen.</dd></div>
+    <div id="g-voigt" data-match="Voigt profile"><dt>Voigt profile</dt><dd>The line shape produced by combining a Gaussian (Doppler) profile with a Lorentzian (natural and collisional) profile.</dd></div>
+    <div id="g-zeeman" data-match="Zeeman"><dt>Zeeman effect</dt><dd>Splitting of atomic energy levels in a magnetic field. Zeeman background correction uses it to measure the background at the analyte wavelength itself.</dd></div>
+  </dl>
+</section>
+
+<!-- REFERENCES -->
+<section id="references" data-label="References">
+  <div class="eyebrow">References</div>
+  <h2>References and further reading</h2>
+  <p>Numbers in square brackets in the text, such as [1], link to this list. They are numbered in the order they are first cited. Click a number in the text to jump here, and use your browser's Back button to return to where you were.</p>
+  <ol class="refs text" id="reflist">
+    <li id="ref-nist">Kramida, A.; Ralchenko, Yu.; Reader, J.; NIST ASD Team. <i>NIST Atomic Spectra Database</i> (online); National Institute of Standards and Technology: Gaithersburg, MD. <a href="https://physics.nist.gov/asd" target="_blank" rel="noopener">physics.nist.gov/asd</a>. Source of resonance-line wavelengths and energies.</li>
+    <li id="ref-walsh">Walsh, A. The application of atomic absorption spectra to chemical analysis. <i>Spectrochim. Acta</i> 1955, 7, 108–117.</li>
+    <li id="ref-welz1999">Welz, B.; Sperling, M. <i>Atomic Absorption Spectrometry</i>, 3rd ed.; Wiley-VCH: Weinheim, 1999.</li>
+    <li id="ref-skoog">Skoog, D. A.; Holler, F. J.; Crouch, S. R. <i>Principles of Instrumental Analysis</i>, 7th ed.; Cengage: Boston, 2018. Chapters 8–10.</li>
+    <li id="ref-harper">Harper, G.; Sommerville, R.; Kendrick, E.; et al. Recycling lithium-ion batteries from electric vehicles. <i>Nature</i> 2019, 575, 75–86.</li>
+    <li id="ref-iso6486">ISO 6486-1:2019. <i>Ceramic ware, glass-ceramic ware and glass dinnerware in contact with food — Release of lead and cadmium — Part 1: Test method</i>; International Organization for Standardization: Geneva, 2019.</li>
+    <li id="ref-astmd6414">ASTM D6414. <i>Standard Test Methods for Total Mercury in Coal and Coal Combustion Residues by Acid Extraction or Wet Oxidation/Cold Vapor Atomic Absorption</i>; ASTM International: West Conshohocken, PA.</li>
+    <li id="ref-miller">Miller, D. T.; Paschal, D. C.; Gunter, E. W.; Stroud, P. E.; D'Angelo, J. Determination of blood lead with electrothermal atomic absorption using a L'vov platform and matrix modifier. <i>Analyst</i> 1987, 112, 1701–1704.</li>
+    <li id="ref-cdc">Ruckart, P. Z.; Jones, R. L.; Courtney, J. G.; et al. Update of the blood lead reference value — United States, 2021. <i>MMWR Morb. Mortal. Wkly. Rep.</i> 2021, 70, 1509–1512.</li>
+    <li id="ref-severus">Severus, W. E.; Kleindienst, N.; Seemüller, F.; Frangou, S.; Möller, H. J.; Greil, W. What is the optimal serum lithium level in the long-term treatment of bipolar disorder — a review? <i>Bipolar Disord.</i> 2008, 10, 231–237.</li>
+    <li id="ref-cali">Cali, J. P.; Bowers, G. N.; Young, D. S. A referee method for the determination of total calcium in serum. <i>Clin. Chem.</i> 1973, 19, 1208–1213.</li>
+    <li id="ref-roberts">Roberts, E. A.; Schilsky, M. L. Diagnosis and treatment of Wilson disease: an update. <i>Hepatology</i> 2008, 47, 2089–2111.</li>
+    <li id="ref-alfrey">Alfrey, A. C.; LeGendre, G. R.; Kaehny, W. D. The dialysis encephalopathy syndrome: possible aluminum intoxication. <i>N. Engl. J. Med.</i> 1976, 294, 184–188.</li>
+    <li id="ref-rayman">Rayman, M. P. Selenium and human health. <i>Lancet</i> 2012, 379, 1256–1268.</li>
+    <li id="ref-welz2005">Welz, B.; Becker-Ross, H.; Florek, S.; Heitmann, U. <i>High-Resolution Continuum Source AAS: The Better Way to Do Atomic Absorption Spectrometry</i>; Wiley-VCH: Weinheim, 2005.</li>
+    <li id="ref-welz2009">Welz, B.; Lepri, F. G.; Araujo, R. G. O.; Ferreira, S. L. C.; Huang, M.-D.; Okruss, M.; Becker-Ross, H. Determination of phosphorus, sulfur and the halogens using high-temperature molecular absorption spectrometry in flames and furnaces — a review. <i>Anal. Chim. Acta</i> 2009, 647, 137–148.</li>
+    <li id="ref-bradford">Bradford, M. M. A rapid and sensitive method for the quantitation of microgram quantities of protein utilizing the principle of protein-dye binding. <i>Anal. Biochem.</i> 1976, 72, 248–254.</li>
+    <li id="ref-bca">Smith, P. K.; Krohn, R. I.; Hermanson, G. T.; et al. Measurement of protein using bicinchoninic acid. <i>Anal. Biochem.</i> 1985, 150, 76–85.</li>
+    <li id="ref-fenn">Fenn, J. B.; Mann, M.; Meng, C. K.; Wong, S. F.; Whitehouse, C. M. Electrospray ionization for mass spectrometry of large biomolecules. <i>Science</i> 1989, 246, 64–71.</li>
+    <li id="ref-karas">Karas, M.; Hillenkamp, F. Laser desorption ionization of proteins with molecular masses exceeding 10,000 daltons. <i>Anal. Chem.</i> 1988, 60, 2299–2301.</li>
+    <li id="ref-barth">Barth, A. Infrared spectroscopy of proteins. <i>Biochim. Biophys. Acta, Bioenerg.</i> 2007, 1767, 1073–1101.</li>
+    <li id="ref-kelly">Kelly, S. M.; Jess, T. J.; Price, N. C. How to study proteins by circular dichroism. <i>Biochim. Biophys. Acta, Proteins Proteomics</i> 2005, 1751, 119–139.</li>
+    <li id="ref-lobinski">Łobiński, R.; Schaumlöffel, D.; Szpunar, J. Mass spectrometry in bioinorganic analytical chemistry. <i>Mass Spectrom. Rev.</i> 2006, 25, 255–289.</li>
+    <li id="ref-schlemmer">Schlemmer, G.; Welz, B. Palladium and magnesium nitrates, a more universal modifier for graphite furnace atomic absorption spectrometry. <i>Spectrochim. Acta, Part B</i> 1986, 41, 1157–1165.</li>
+    <li id="ref-harvey">Harvey, D. <i>Analytical Chemistry 2.1</i>; LibreTexts. Chapter 5 (standardizing analytical methods) and Chapter 10 Problems. <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_(Harvey)/10%3A_Spectroscopic_Methods/10.09%3A_Problems" target="_blank" rel="noopener">LibreTexts</a>.</li>
+    <li id="ref-smithhieftje">Smith, S. B.; Hieftje, G. M. A new background-correction method for atomic absorption spectrometry. <i>Appl. Spectrosc.</i> 1983, 37, 419–424.</li>
+    <li id="ref-harris">Harris, D. C.; Lucy, C. A. <i>Quantitative Chemical Analysis</i>, 10th ed.; W. H. Freeman: New York, 2020.</li>
+    <li id="ref-bader">Bader, M. A systematic approach to standard addition methods in instrumental analysis. <i>J. Chem. Educ.</i> 1980, 57, 703–706.</li>
+    <li id="ref-bonert">Bonert, K.; Pohl, B. The determination of Cd, Cr, Cu, Ni, and Pb in concentrated CaCl₂/NaCl solutions by AAS. <i>AA Instruments at Work</i>, No. 98; Varian, 1990.</li>
+    <li id="ref-quigley">Quigley, M. N.; Vernon, F. Determination of trace metal ion concentrations in seawater. <i>J. Chem. Educ.</i> 1996, 73, 671–673.</li>
+  </ol>
 </section>
 </main>
 </div>
@@ -883,23 +991,23 @@ quiz('q1',[
 
 /* ---------- applications ---------- */
 const APPS={mat:[
- ['Pt, Pd, Rh','Metal loading in supported catalysts','After acid or fusion digestion of Pt/Al₂O₃ or Pd/C, AAS gives the weight-% metal loading that controls catalytic activity and cost.','Flame / furnace'],
- ['Li, Ni, Co, Mn','Battery cathodes and recycling','Checks the stoichiometry of NMC (LiNiₓMnᵧCo_zO₂) cathodes and measures metals leached during recycling of spent Li-ion cells.','Flame'],
- ['Cr, Ni, Mo','Alloy and steel composition','Dissolved steel samples are analysed for alloying elements; Cr in steel is a classic standard-addition case because of the iron-rich matrix.','Flame (N₂O–C₂H₂ for Mo)'],
- ['Fe, Cu, Na','Trace impurities in high-purity materials','Semiconductor-grade Si, process chemicals and ultra-pure water are screened for metals at µg/L levels.','Graphite furnace'],
- ['Zn, Cu, Co','Metal–organic frameworks and nanoparticles','After digestion, AAS confirms metal content of MOFs and the concentration of Au or Ag nanoparticle dispersions.','Flame'],
- ['Pb, Cd','Leaching from glazes, pigments and PVC','Regulatory tests measure Pb and Cd leached from ceramic glazes and polymer stabilizers into acetic acid.','Flame / furnace'],
- ['Hg','Mercury in coal, fly ash and cement raw materials','Cold-vapour AAS gives ng/g-level mercury for emissions control in power and cement plants.','Cold vapour']],
+ ['Pt, Pd, Rh','Metal loading in supported catalysts','After acid or fusion digestion of Pt/Al₂O₃ or Pd/C, AAS gives the weight-% metal loading that controls catalytic activity and cost.','Flame / furnace','welz1999'],
+ ['Li, Ni, Co, Mn','Battery cathodes and recycling','Checks the stoichiometry of NMC (LiNiₓMnᵧCo_zO₂) cathodes and measures metals leached during recycling of spent Li-ion cells.','Flame','harper'],
+ ['Cr, Ni, Mo','Alloy and steel composition','Dissolved steel samples are analysed for alloying elements; Cr in steel is a classic standard-addition case because of the iron-rich matrix.','Flame (N₂O–C₂H₂ for Mo)','welz1999'],
+ ['Fe, Cu, Na','Trace impurities in high-purity materials','Semiconductor-grade Si, process chemicals and ultra-pure water are screened for metals at µg/L levels.','Graphite furnace','welz1999'],
+ ['Zn, Cu, Co','Metal–organic frameworks and nanoparticles','After digestion, AAS confirms metal content of MOFs and the concentration of Au or Ag nanoparticle dispersions.','Flame','welz1999'],
+ ['Pb, Cd','Leaching from glazes, pigments and PVC','Regulatory tests measure Pb and Cd leached from ceramic glazes and polymer stabilizers into acetic acid.','Flame / furnace','iso6486'],
+ ['Hg','Mercury in coal, fly ash and cement raw materials','Cold-vapour AAS gives ng/g-level mercury for emissions control in power and cement plants.','Cold vapour','astmd6414']],
 med:[
- ['Pb','Blood lead screening','Whole blood is diluted with a Triton X-100/NH₄H₂PO₄ modifier and measured by furnace AAS. The US CDC blood lead reference value is 3.5 µg/dL.','Graphite furnace'],
- ['Li','Lithium therapy monitoring','Serum lithium in patients treated for bipolar disorder is kept in a narrow therapeutic window (about 0.6–1.2 mmol/L); toxicity rises sharply above it.','Flame'],
- ['Ca, Mg','Serum electrolytes','Flame AAS with La³⁺ releasing agent was long used as the reference method for serum calcium.','Flame'],
- ['Cu, Zn','Trace-element status and Wilson\'s disease','Serum and urinary copper help diagnose Wilson\'s disease; serum zinc reflects nutritional status.','Flame'],
- ['Pt','Platinum anticancer drugs','Pt from cisplatin and carboplatin is measured in plasma and urine for pharmacokinetic studies.','Graphite furnace'],
- ['Al','Dialysis patients','Aluminium in dialysis water and patient serum is monitored to prevent bone disease and dialysis encephalopathy.','Graphite furnace'],
- ['Hg, Cd, As','Occupational and environmental exposure','Urinary Hg (cold vapour), Cd (furnace) and As (hydride generation) are biomarkers of exposure.','CV / GF / HG'],
- ['Se','Selenium status','Serum selenium (an antioxidant enzyme cofactor) is measured by hydride generation or furnace AAS.','Hydride / furnace']]};
-function drawApps(k){$('apps').innerHTML=APPS[k].map(a=>`<div class="app"><div>${a[0].split(', ').map(e=>`<span class="el">${e}</span>`).join('')}</div><h4>${a[1]}</h4><p>${a[2]}</p><div class="tag">${a[3]}</div></div>`).join('')}
+ ['Pb','Blood lead screening','Whole blood is diluted with a Triton X-100/NH₄H₂PO₄ modifier and measured by furnace AAS. The US CDC blood lead reference value is 3.5 µg/dL.','Graphite furnace','miller cdc'],
+ ['Li','Lithium therapy monitoring','Serum lithium in patients treated for bipolar disorder is kept in a narrow therapeutic window (about 0.6–1.2 mmol/L); toxicity rises sharply above it.','Flame','severus'],
+ ['Ca, Mg','Serum electrolytes','Flame AAS with La³⁺ releasing agent was long used as the reference method for serum calcium.','Flame','cali'],
+ ['Cu, Zn','Trace-element status and Wilson\'s disease','Serum and urinary copper help diagnose Wilson\'s disease; serum zinc reflects nutritional status.','Flame','roberts'],
+ ['Pt','Platinum anticancer drugs','Pt from cisplatin and carboplatin is measured in plasma and urine for pharmacokinetic studies.','Graphite furnace','welz1999'],
+ ['Al','Dialysis patients','Aluminium in dialysis water and patient serum is monitored to prevent bone disease and dialysis encephalopathy.','Graphite furnace','alfrey'],
+ ['Hg, Cd, As','Occupational and environmental exposure','Urinary Hg (cold vapour), Cd (furnace) and As (hydride generation) are biomarkers of exposure.','CV / GF / HG','welz1999'],
+ ['Se','Selenium status','Serum selenium (an antioxidant enzyme cofactor) is measured by hydride generation or furnace AAS.','Hydride / furnace','rayman']]};
+function drawApps(k){$('apps').innerHTML=APPS[k].map(a=>`<div class="app"><div>${a[0].split(', ').map(e=>`<span class="el">${e}</span>`).join('')}</div><h4>${a[1]}</h4><p>${a[2]}${a[4]?`<span class="cite" data-r="${a[4]}"></span>`:''}</p><div class="tag">${a[3]}</div></div>`).join('');renderCites($('apps'))}
 segmented('appSeg',drawApps);drawApps('mat');
 const rangePlot=new Plot('rangePlot',{h:270,m:{l:150,r:20,t:14,b:50},mNarrow:{l:10,r:22,t:22}});
 const RANGES=[['Flame AAS',10,1e5,'s1','Flame AAS: about 0.01–100 mg/L'],['Graphite furnace AAS',0.1,100,'s2','Graphite furnace: about 0.1–100 µg/L'],['Hydride generation AAS',0.05,50,'s3','Hydride generation (As, Se, Sb, Bi, Sn): about 0.05–50 µg/L'],['Cold vapour AAS (Hg)',0.01,10,'s4','Cold vapour Hg: about 0.01–10 µg/L'],['ICP-OES (emission)',1,1e5,'ink-3','ICP-OES, for comparison: about 1 µg/L–100 mg/L']];
@@ -1081,12 +1189,26 @@ quiz('qf',[
  {q:'In GFAAS, why is a Pd–Mg(NO₃)₂ modifier added for Pb?',o:['To increase the Doppler width','To stabilize Pb so a higher pyrolysis temperature can remove the matrix without losing analyte','To act as an internal standard','To reduce lamp noise'],a:1,why:'Pd forms thermally stable intermetallic species with Pb, raising the loss temperature from ~600 °C to above 1000 °C so salts can be burned off first.'}],'qf-');
 $('qreset').onclick=()=>{quizBoxes.forEach(q=>{q.btns.forEach(b=>{b.disabled=false;b.classList.remove('right','wrong')});q.fb.hidden=true});score.ok.clear();updProgress()};
 
+/* ---------- citations: number by first use, link to the References page ---------- */
+var citeNum=null; // declared with var so drawApps() can call renderCites() before numbering is ready
+function renderCites(root){if(!citeNum)return;root.querySelectorAll('.cite[data-r]').forEach(c=>{if(c.dataset.done)return;c.dataset.done='1';
+  const keys=c.dataset.r.split(/\s+/).filter(k=>{if(citeNum.has(k))return true;console.warn('Unknown reference key:',k);return false});
+  c.textContent='[';keys.forEach((k,i)=>{if(i)c.append(', ');c.append(H('a',{href:'#ref-'+k,title:$('ref-'+k).textContent.replace(/\s+/g,' ').trim()},String(citeNum.get(k))))});c.append(']')})}
+(()=>{const order=[];const add=k=>{if($('ref-'+k)&&!order.includes(k))order.push(k)};
+  // Document order; the application cards count where their panel sits, including the tab that is not showing.
+  document.querySelectorAll('main .cite[data-r], #apps').forEach(c=>{if(c.id==='apps')Object.values(APPS).flat().forEach(a=>a[4]&&a[4].split(/\s+/).forEach(add));else c.dataset.r.split(/\s+/).forEach(add)});
+  document.querySelectorAll('#reflist > li[id]').forEach(li=>add(li.id.slice(4)));
+  const ol=$('reflist');order.forEach(k=>ol.append($('ref-'+k)));
+  citeNum=new Map(order.map((k,i)=>[k,i+1]));renderCites(document)})();
+
 /* ---------- pages: one chapter at a time, with previous/next arrows ---------- */
 const links=[...document.querySelectorAll('.toc a')];
 const pages=[...document.querySelectorAll('main > section')];
 const baseTitle=document.title;
 const pageName=i=>{const a=links.find(l=>l.getAttribute('href')==='#'+pages[i].id);return a?a.textContent.trim():pages[i].querySelector('h1,h2').textContent.trim()};
-const pageLabel=i=>i===0?'Introduction':`Chapter ${i}`;
+const pageLabel=i=>pages[i].dataset.label||(i===0?'Introduction':`Chapter ${i}`);
+// small caption on a pager card, e.g. "Next · Chapter 4"; skipped when it would just repeat the page name
+const cardCap=(word,j)=>pageLabel(j)===pageName(j)||(j===0&&word==='Previous')?word:`${word} · ${pageLabel(j)}`;
 const chev=d=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="${d?'M9 5l7 7-7 7':'M15 5l-7 7 7 7'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 document.documentElement.classList.add('paged');
 pages.forEach((sec,i)=>{const prev=i>0?i-1:null,next=i<pages.length-1?i+1:null;
@@ -1096,21 +1218,47 @@ pages.forEach((sec,i)=>{const prev=i>0?i-1:null,next=i<pages.length-1?i+1:null;
     const bar=H('div',{class:'pagetop'});eb.replaceWith(bar);bar.append(eb,H('div',{class:'arrows'},arrow(prev,0),arrow(next,1)))}
   // large previous/next cards at the end of the chapter
   const pager=H('nav',{class:'pager','aria-label':'Chapter navigation'});
-  if(prev!=null)pager.append(H('a',{class:'prev',href:'#'+pages[prev].id,rel:'prev',html:`${chev(0)}<span><small>Previous${prev?' · '+pageLabel(prev):''}</small><b>${pageName(prev)}</b></span>`}));
-  if(next!=null)pager.append(H('a',{class:'next',href:'#'+pages[next].id,rel:'next',html:`<span><small>${i===0?'Start':'Next'} · ${pageLabel(next)}</small><b>${pageName(next)}</b></span>${chev(1)}`}));
+  if(prev!=null)pager.append(H('a',{class:'prev',href:'#'+pages[prev].id,rel:'prev',html:`${chev(0)}<span><small>${cardCap('Previous',prev)}</small><b>${pageName(prev)}</b></span>`}));
+  if(next!=null)pager.append(H('a',{class:'next',href:'#'+pages[next].id,rel:'next',html:`<span><small>${cardCap(i===0?'Start':'Next',next)}</small><b>${pageName(next)}</b></span>${chev(1)}`}));
   sec.append(pager)});
+
+/* ---------- glossary: link the first use of each term on every page ---------- */
+(()=>{const entries=[...document.querySelectorAll('.gloss > div[id]')].map(d=>({id:d.id,el:d,def:d.querySelector('dd').textContent.replace(/\s+/g,' ').trim(),alts:d.dataset.match.split('|')}));
+  // Longest phrases first, so "matrix modifier" is linked before "matrix". All-capital terms (AAS, HCL) match case-sensitively.
+  const pats=[];entries.forEach(e=>e.alts.forEach(a=>pats.push({e,a,re:new RegExp('(?<![\\w-])'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:s|es)?(?![\\w-])',/[a-z]/.test(a)?'i':'')})));
+  pats.sort((x,y)=>y.a.length-x.a.length);
+  // Only static reading text is linked: not headings, controls, equations, quizzes or panels the script redraws.
+  const SKIP='a,button,label,h1,h2,h3,h4,svg,output,.eq,.quiz,.cite,.pagetop,.pager,th,.src,.mono,.info,.apps,.steps,table.data,.try,.legend,.readouts,.verdict,.tip,.elcard,.chips';
+  const uses=new Map();
+  pages.filter(s=>s.id!=='glossary'&&s.id!=='references').forEach(sec=>{const done=new Set();
+    pats.forEach(p=>{if(done.has(p.e.id))return;
+      const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;
+      while((n=w.nextNode())){const m=p.re.exec(n.data);if(!m)continue;
+        const hit=n.splitText(m.index);hit.splitText(m[0].length);
+        const a=H('a',{class:'gl',href:'#'+p.e.id,title:p.e.def,id:`gl-${p.e.id.slice(2)}-${sec.id}`},hit.data);hit.replaceWith(a);
+        done.add(p.e.id);if(!uses.has(p.e.id))uses.set(p.e.id,[]);uses.get(p.e.id).push({sec,a});break}})});
+  // "Used in" backlinks under each glossary entry, in page order
+  entries.forEach(e=>{const u=uses.get(e.id);if(!u)return;u.sort((x,y)=>pages.indexOf(x.sec)-pages.indexOf(y.sec));
+    const used=H('span',{class:'used'},'Used in: ');u.forEach((x,k)=>{if(k)used.append(', ');used.append(H('a',{href:'#'+x.a.id},pageName(pages.indexOf(x.sec))))});
+    e.el.querySelector('dd').append(used)})})();
+
 let curPage=-1;
 function showPage(fromNav){const id=decodeURIComponent(location.hash.slice(1));const el=id?document.getElementById(id):null;const sec=(el&&el.closest('main > section'))||pages[0];const i=pages.indexOf(sec);
   if(i!==curPage){pages.forEach((p,k)=>{p.hidden=k!==i});curPage=i;
     links.forEach(l=>{const on=l.getAttribute('href')==='#'+sec.id;l.classList.toggle('on',on);if(on){l.setAttribute('aria-current','page');const ol=l.closest('ol');if(ol.scrollWidth>ol.clientWidth){const r=l.getBoundingClientRect(),ro=ol.getBoundingClientRect();ol.scrollLeft+=r.left-ro.left-(ro.width-r.width)/2}}else l.removeAttribute('aria-current')});
     document.title=i?`${pageName(i)} · ${baseTitle}`:baseTitle;
     if(fromNav){const h=sec.querySelector('h1,h2');h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
-  if(el&&el!==sec)el.scrollIntoView();else window.scrollTo(0,0)}
+  // Back/Forward returns to the scroll position saved for that history entry; a new link goes to its target or the top.
+  const y=history.state&&history.state.y;
+  if(typeof y==='number')window.scrollTo(0,y);else if(el&&el!==sec)el.scrollIntoView({block:'center'});else window.scrollTo(0,0)}
+const saveScroll=()=>{try{history.replaceState({y:window.scrollY},'')}catch(e){}};
+let scrollT;window.addEventListener('scroll',()=>{clearTimeout(scrollT);scrollT=setTimeout(saveScroll,150)},{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href^="#"]'))saveScroll()},true);
 window.addEventListener('hashchange',()=>showPage(true));
 showPage(false);
 // Left/right arrow keys turn the page, unless a control has focus (sliders use the arrow keys).
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;if(e.target.closest&&e.target.closest('input,select,textarea,button,[tabindex]:not(h1):not(h2),[contenteditable]'))return;
-  const j=e.key==='ArrowLeft'?curPage-1:e.key==='ArrowRight'?curPage+1:null;if(j==null||j<0||j>=pages.length)return;e.preventDefault();location.hash=pages[j].id});
+  const j=e.key==='ArrowLeft'?curPage-1:e.key==='ArrowRight'?curPage+1:null;if(j==null||j<0||j>=pages.length)return;e.preventDefault();saveScroll();location.hash=pages[j].id});
 </script>
 </body>
 </html>
