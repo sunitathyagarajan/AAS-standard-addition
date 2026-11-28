@@ -4,18 +4,18 @@ An interactive learning module for students on atomic absorption spectroscopy (A
 
 **▶ Open the module: https://sunitathyagarajan.github.io/AAS-standard-addition/**
 
-The module is a single static web page, so it needs no installation or build step. It works on phones as well as desktops, in light and dark mode.
+The module is a single static web page, so it needs no installation or build step. Each chapter opens on its own page, with arrows to the previous and next chapters. Every chapter has its own link (for example `…/AAS-standard-addition/#stdadd`), so you can send students straight to one chapter. The left and right arrow keys also turn the page. It works on phones as well as desktops, in light and dark mode.
 
 ## What the module covers
 
 1. **Basic concepts:** the instrument, atomization, and the Beer–Lambert law.
 2. **Applications:** examples from materials chemistry and medicine.
-3. **AAS vs UV-Vis vs emission:** what kinds of species each technique detects.
+3. **AAS vs UV-Vis vs emission:** what kinds of species each technique detects, why AAS cannot measure H, C, N, O, P, S or the halogens, and which techniques are used for organic molecules and proteins instead.
 4. **Effect of temperature:** Boltzmann populations, flame temperatures and graphite-furnace programs.
 5. **Interferences:** spectral, chemical, ionization and physical interferences, and background correction.
 6. **Line width:** natural, Doppler and pressure broadening, and why the lamp's line width matters.
 7. **Standard addition:** a simulator and two solved examples from the literature (chromium and manganese).
-8. **Quiz:** nine questions to check understanding.
+8. **Quiz:** ten questions to check understanding.
 
 Every chapter has interactive plots, calculators or simulators. Students can change values and see the results update.
 
