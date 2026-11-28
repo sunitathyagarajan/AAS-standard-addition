@@ -88,6 +88,7 @@ a{color:var(--cyan)}
 /* hero */
 .hero{display:grid;gap:18px;padding-bottom:12px}
 .hero h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.hero .lede{max-width:none}
 .strip-wrap{margin-top:8px}
 .strip{width:100%;height:auto;display:block;cursor:crosshair;border-radius:8px}
 .strip-cap{font-size:13.5px;color:var(--ink-3);margin:8px 0 0}
@@ -319,7 +320,7 @@ html.paged main > section{border-top:0;padding-top:0}
     <li><a href="#top" class="intro">Introduction</a></li>
     <li><a href="#basics">Basic concepts</a></li>
     <li><a href="#applications">Applications</a></li>
-    <li><a href="#compare">AAS vs UV-Vis vs emission</a></li>
+    <li><a href="#compare">AAS vs. UV-VIS vs. Emission spectroscopy</a></li>
     <li><a href="#temperature">Effect of temperature</a></li>
     <li><a href="#interference">Interferences</a></li>
     <li><a href="#linewidth">Line width</a></li>
@@ -333,7 +334,7 @@ html.paged main > section{border-top:0;padding-top:0}
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="eyebrow">Analytical chemistry · Interactive module</div>
-  <h1>Atomic absorption: <em>one element, one line</em></h1>
+  <h1>Atomic Absorption Spectroscopy</h1>
   <p class="lede">Every element absorbs light at a few sharp, characteristic wavelengths. Atomic absorption spectroscopy (AAS) turns a sample into a cloud of free atoms and measures how much of that light disappears. Start by picking an element below. Each dark line on the spectrum is a resonance line used in AAS.</p>
   <div class="strip-wrap">
     <svg class="strip" id="strip" viewBox="0 0 1000 118" role="img" aria-label="Spectrum from 190 to 860 nm with element resonance lines"></svg>
@@ -411,7 +412,7 @@ html.paged main > section{border-top:0;padding-top:0}
 <!-- 3 COMPARE -->
 <section id="compare">
   <div class="eyebrow">Chapter 3</div>
-  <h2>How AAS differs from UV-Vis and emission spectroscopy</h2>
+  <h2>AAS vs. UV-VIS vs. Emission spectroscopy</h2>
   <p>All three techniques measure light, but they see different species. <strong>UV-Vis</strong> detects molecules and complex ions in solution, so its signal depends on chemical form. <strong>AAS</strong> detects free ground-state atoms after the atomizer has destroyed every chemical bond, so it reports the total element. <strong>Emission</strong> (flame photometry, ICP-OES) detects light given off by thermally excited atoms and ions.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th></th><th>UV-Vis (molecular absorption)</th><th>AAS (atomic absorption)</th><th>Atomic emission (flame, ICP-OES)</th></tr></thead>

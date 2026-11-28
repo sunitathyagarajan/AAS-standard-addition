@@ -10,7 +10,7 @@ The module is a single static web page, so it needs no installation or build ste
 
 1. **Basic concepts:** the instrument, atomization, and the Beer–Lambert law.
 2. **Applications:** examples from materials chemistry and medicine.
-3. **AAS vs UV-Vis vs emission:** what kinds of species each technique detects, why AAS cannot measure H, C, N, O, P, S or the halogens, and which techniques are used for organic molecules and proteins instead.
+3. **AAS vs. UV-VIS vs. Emission spectroscopy:** what kinds of species each technique detects, why AAS cannot measure H, C, N, O, P, S or the halogens, and which techniques are used for organic molecules and proteins instead.
 4. **Effect of temperature:** Boltzmann populations, flame temperatures and graphite-furnace programs.
 5. **Interferences:** spectral, chemical, ionization and physical interferences, and background correction.
 6. **Line width:** natural, Doppler and pressure broadening, and why the lamp's line width matters.
