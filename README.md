@@ -40,3 +40,7 @@ GitHub Pages serves this repository from the `main` branch, root folder (**Setti
 ## Sources
 
 The two solved standard-addition examples are adapted from problems in D. Harvey, [*Analytical Chemistry 2.1*, Chapter 10 Problems](https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_(Harvey)/10%3A_Spectroscopic_Methods/10.09%3A_Problems) (LibreTexts). The full reference list is on the module's References page. Citations are numbered automatically in order of first use. To add a source, add an entry to the list in `index.html` and cite it in the text with `<span class="cite" data-r="key"></span>`.
+
+## License
+
+These resources are shared under the following Creative Commons License: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
